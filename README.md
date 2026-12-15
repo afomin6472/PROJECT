@@ -56,3 +56,27 @@ Press Ctrl + C to stop the ping command.
 # Limitations
 
 The program monitors ICMP statistics for IPv4 on Windows. It uses basic traffic thresholds to identify unusual activity. A warning does not necessarily mean that a DDoS attack is happening.
+
+## Program Flowchart
+
+```mermaid
+flowchart TD
+    A[Start] --> B[Display Menu]
+    B --> C[Enter Choice]
+    C --> D{Valid Choice?}
+    D -- No --> E[Show Error]
+    E --> B
+    D -- Yes --> F{Select Option}
+    F -- 1 --> G[Start Monitoring]
+    G --> H[First Network Check]
+    H --> I[Wait 15 Seconds]
+    I --> J[Second Network Check]
+    J --> K[Calculate Ping Traffic]
+    K --> L[Display Results]
+    L --> B
+    F -- 2 --> M[View Previous Results]
+    M --> B
+    F -- 3 --> N[Save Report to File]
+    N --> B
+    F -- 4 --> O[Exit]
+```
